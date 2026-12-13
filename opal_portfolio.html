@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10150d">
+<title>Naufal Al Ansor — Personal Portfolio</title>
+<script>
+try {
+  if (localStorage.getItem('opal-portfolio-theme') === 'light') {
+    document.documentElement.dataset.theme = 'light';
+  }
+} catch {
+  // Beberapa pengaturan browser membatasi penyimpanan lokal.
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#10150d;--panel:rgba(28,38,22,.72);--line:rgba(170,191,134,.16);--muted:#afbba4;--text:#f3f6ec;--accent:#bed58b}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f8ef;
+  --panel: #ffffffde;
+  --line: #52683a40;
+  --muted: #4c5942;
+  --text: #23301c;
+  --accent: #4c632f;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-3}.glow{position:fixed;width:560px;height:560px;border-radius:50%;filter:blur(110px);opacity:.17;z-index:-2;pointer-events:none}.glow.one{background:#64863b;top:-250px;left:-180px}.glow.two{background:#a0af57;right:-280px;bottom:-260px}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}.nav-wrap{position:fixed;z-index:10;top:20px;left:50%;transform:translateX(-50%);width:min(730px,92%)}nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px 9px 20px;background:rgba(20,28,16,.76);border:1px solid var(--line);border-radius:50px;backdrop-filter:blur(18px);box-shadow:0 12px 40px #0005}.brand{font-weight:800;letter-spacing:2px;color:#fff}.navlinks{display:flex;gap:5px}.navlinks a{font-size:12px;font-weight:700;color:#c5cfb8;padding:10px 13px;border-radius:30px;transition:.25s}.navlinks a:hover,.navlinks a.active{background:#303d27;color:#fff}.menu{display:none;width:42px;height:42px;background:none;border:0;border-radius:50%;color:var(--text);font-size:22px;cursor:pointer}
+.nav-controls { display: flex; align-items: center; gap: 6px; }
+.theme-toggle {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--panel);
+  color: var(--text);
+  font: 700 12px Manrope, Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.theme-toggle [aria-hidden] { color: var(--accent); font-size: 16px; vertical-align: middle; }
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle:focus-visible, .menu:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-to-dark, :root[data-theme="light"] .theme-to-light { display: none; }
+:root[data-theme="light"] .theme-to-dark { display: inline; }
+section{padding:105px 0}.hero{min-height:100vh;display:flex;align-items:center;padding-top:130px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}.eyebrow{font:12px 'DM Mono',monospace;color:var(--accent);letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(44px,7vw,82px);line-height:1.04;letter-spacing:-4px;margin:18px 0}.hero h1 span{display:block;color:transparent;background:linear-gradient(100deg,#91ac62,#d6e6a7);background-clip:text}.role{font-size:19px;color:#e0ead4;margin:0 0 20px}.typed{color:var(--accent)}.cursor{animation:blink .8s infinite}@keyframes blink{50%{opacity:0}}.intro{max-width:590px;color:var(--muted);line-height:1.9;font-size:14px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{padding:13px 20px;border-radius:12px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:9px;transition:.25s;border:1px solid var(--line)}.btn.primary{background:linear-gradient(110deg,#79954d,#a6bd70);color:#10150d;border:0;box-shadow:0 10px 30px #79954d44}.btn:hover{transform:translateY(-4px);filter:brightness(1.12)}.social{display:flex;gap:18px;margin-top:34px;color:#c5d2b7;font:11px 'DM Mono',monospace}.social a:hover{color:var(--accent)}
+.id-stage{display:flex;justify-content:center;perspective:1000px;position:relative}.lanyard{position:absolute;top:-85px;width:5px;height:120px;background:linear-gradient(#8f9c7f,#37432e);border-radius:8px;transform:rotate(7deg);transform-origin:top;box-shadow:0 0 12px #adc88355}.lanyard:after{content:"";position:absolute;bottom:-9px;left:-5px;width:14px;height:14px;border:2px solid #a4b294;border-radius:50%}.id-card{width:min(290px,82vw);height:385px;display:flex;flex-direction:column;background:linear-gradient(145deg,#27351e,#141c10 60%,#314124);border:2px solid #9bb471;border-radius:18px;padding:9px;box-shadow:0 30px 90px #0009,0 0 32px #8aa85844;transform:rotate(3deg);animation:sway 5s ease-in-out infinite;position:relative;overflow:hidden}.id-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,#a4c27044,transparent 35%);pointer-events:none}@keyframes sway{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-10px)}}.portrait{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);border-radius:9px;overflow:hidden}.avatar{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 58%;filter:grayscale(100%) contrast(1.08)}
+.section-head{margin-bottom:38px}.section-head h2{font-size:clamp(30px,4vw,46px);letter-spacing:-2px;margin:10px 0}.section-head p{color:var(--muted);font-size:14px;line-height:1.8;max-width:650px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(14px);transition:.3s}.panel:hover{transform:translateY(-5px);border-color:#a4bd7366}.panel h3{margin:0 0 14px;font-size:17px}.panel p{color:var(--muted);font-size:13px;line-height:1.9;margin:0}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.chip{padding:8px 12px;border-radius:30px;background:#35482a88;border:1px solid #9fb67233;color:#dae7c2;font:11px 'DM Mono'}
+.timeline{display:grid;gap:15px}.timeline-item{display:grid;grid-template-columns:22px 1fr;gap:14px}.dot{width:11px;height:11px;border-radius:50%;background:var(--accent);margin-top:5px;box-shadow:0 0 15px var(--accent)}.timeline-item h3{margin:0 0 5px;font-size:15px}.timeline-item small{color:var(--accent);font:11px 'DM Mono'}.timeline-item p{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project{overflow:hidden;padding:0}.project-body{padding:20px}.project-body h3{margin:0 0 9px;font-size:16px}.project-body p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}.project-tag{font:10px 'DM Mono';color:var(--accent);margin-top:15px;display:block}
+.project-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 18%;
+  border-bottom: 1px solid var(--line);
+}
+.project-art--design { object-fit: contain; object-position: center; background: #f2f2f2; }
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 17px;
+}
+.certificate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.certificate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+  border-radius: 10px;
+}
+.certificate p { margin-bottom: 16px; }
+.certificate .btn { margin-top: auto; }
+.certificate .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.contact-link{display:flex;align-items:center;gap:14px;padding:17px;border:1px solid var(--line);border-radius:14px;background:#1a2615aa;transition:.25s}.contact-link:hover{transform:translateX(5px);border-color:#a3bd70}.contact-icon{width:38px;height:38px;border-radius:11px;background:#394f2a;display:grid;place-items:center;color:#cee3a7}.contact-link small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.contact-link strong{font-size:13px}
+footer{padding:28px 0;border-top:1px solid var(--line);color:#a0ad91;font:11px 'DM Mono';text-align:center}.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.show{opacity:1;transform:none}
+:root[data-theme="light"] #stars { filter: brightness(.55); opacity: .35; }
+:root[data-theme="light"] nav { background: #fbfcf5ee; box-shadow: 0 12px 40px #283d181a; }
+:root[data-theme="light"] .brand, :root[data-theme="light"] .role { color: var(--text); }
+:root[data-theme="light"] .navlinks a { color: var(--muted); }
+:root[data-theme="light"] .navlinks a:hover, :root[data-theme="light"] .navlinks a.active { background: #e5ecd9; color: var(--text); }
+:root[data-theme="light"] .hero h1 span { background-image: linear-gradient(100deg,#3d5427,#527438); }
+:root[data-theme="light"] .btn.primary { background: linear-gradient(110deg,#c7daa4,#a9c780); box-shadow: 0 10px 30px #698b3e35; }
+:root[data-theme="light"] .social, :root[data-theme="light"] footer { color: var(--muted); }
+:root[data-theme="light"] .id-card { background: linear-gradient(145deg,#e9efdf,#f9fbf4 60%,#dde8cc); box-shadow: 0 30px 90px #283d1833; }
+:root[data-theme="light"] .chip, :root[data-theme="light"] .contact-icon { background: #e5edd9; color: var(--accent); }
+:root[data-theme="light"] .contact-link { background: var(--panel); }
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:70px}.hero{padding-top:140px}.id-stage{margin:15px 0 35px}.about-grid,.contact-grid{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;padding:12px;background:#192214;border:1px solid var(--line);border-radius:18px;flex-direction:column}:root[data-theme="light"] .navlinks{background:#fbfcf5}.navlinks.open{display:flex}.navlinks a{text-align:center}.menu{display:block}.hero h1{letter-spacing:-2px}.id-card{height:360px}section{padding:82px 0}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="glow one"></div><div class="glow two"></div>
+<div class="nav-wrap">
+  <nav>
+    <a class="brand" href="#home">Naufal<span style="color:var(--accent)">.</span></a>
+    <div class="navlinks" id="navlinks"><a class="active" href="#home">Home</a><a href="#about">About</a><a href="#education">Pendidikan</a><a href="#portfolio">Portfolio</a><a href="#certificates">Sertifikat</a><a href="#contact">Contact</a></div>
+    <div class="nav-controls">
+      <button class="theme-toggle" id="theme-toggle" type="button">
+        <span class="theme-to-light"><span aria-hidden="true">☀</span> Mode terang</span>
+        <span class="theme-to-dark"><span aria-hidden="true">☾</span> Mode gelap</span>
+      </button>
+      <button class="menu" id="menu" type="button" aria-label="Buka menu">☰</button>
+    </div>
+  </nav>
+</div>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid"><div class="reveal"><div class="eyebrow">✦ Personal portfolio / 2026</div><h1>Welcome to<span>My Portfolio.</span></h1><p class="role">I'm a <span class="typed" id="typed"></span><span class="cursor">|</span></p><p class="intro">Halo! Saya Naufal Al Ansor, seorang mahasiswa yang tertarik pada dunia teknologi dan pengembangan digital. Saya senang mempelajari hal baru, mengeksplorasi ide, dan mengubahnya menjadi karya yang bermanfaat.</p><div class="actions"><a class="btn primary" href="#portfolio">Lihat Proyek ↗</a><a class="btn" href="#contact">Hubungi Saya ↗</a></div><div class="social"><span>FIND ME</span><a href="#contact">GITHUB</a><a href="#contact">INSTAGRAM</a></div></div><div class="id-stage reveal"><div class="lanyard"></div><div class="id-card"><div class="portrait"><img class="avatar" src="./naufal-portrait.jpeg" alt="Foto Naufal Al Ansor" width="960" height="1280"></div></div></div></div></section>
+<section id="about"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">01 / Get to know me</div><h2>About Me<span style="color:var(--accent)">.</span></h2><p>Sedikit cerita tentang saya, hal yang saya pelajari, dan kemampuan yang sedang terus saya kembangkan.</p></div><div class="about-grid"><div class="panel reveal"><h3>✦ Profil Singkat</h3><p>Perkenalkan, saya Naufal Al Ansor. Saat ini saya merupakan mahasiswa yang memiliki minat pada teknologi, desain, dan pengembangan website. Saya senang mencoba hal baru, bekerja secara kreatif, serta mengembangkan kemampuan melalui proses belajar dan proyek.</p></div><div class="panel reveal"><h3>✦ Skills & Interest</h3><p>Berikut beberapa bidang yang dapat saya kembangkan. </p><div class="chips"><span class="chip">HTML & CSS</span><span class="chip">JavaScript</span><span class="chip">UI/UX Design</span><span class="chip">Figma</span><span class="chip">Problem Solving</span><span class="chip">Teamwork</span></div></div></div></div></section>
+<section id="education"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">02 / My journey</div><h2>Riwayat Pendidikan<span style="color:var(--accent)">.</span></h2><p>Perjalanan pendidikan saya dari sekolah hingga saat ini.</p></div><div class="panel reveal"><div class="timeline">
+<div class="timeline-item"><span class="dot"></span><div><h3>Universitas / Perguruan Tinggi</h3><small>2024 — 2026</small><p>UNIVESITAS ISLAM NEGERI SULTAN MAULANA HASANUDDIN BANTEN</p></div></div>
+<div class="timeline-item"><span class="dot"></span><div><h3>SMA / SMK</h3><small>2021 — 2024</small><p>SMKN 5 KOTA SERANG</p></div></div>
+<div class="timeline-item"><span class="dot"></span><div><h3>SMP</h3><small>2018 — 2021</small><p>SMP NURUL ILMI DARUNNAJAH 14</p></div></div>
+<div class="timeline-item"><span class="dot"></span><div><h3>SD</h3><small>2012 — 2018</small><p>SDN GEDEG</p></div></div>
+</div></div></div></section>
+<section id="portfolio"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">03 / Selected work</div><h2>My Project<span style="color:var(--accent)">.</span></h2><p>Beberapa contoh tempat untuk menampilkan karya, tugas kuliah, dan proyek yang pernah dibuat.</p></div><div class="projects">
+<article class="panel project reveal">
+  <img class="project-art project-art--design" src="./smart-clinic.png" alt="Tangkapan layar dasbor admin dengan menu samping, ringkasan data, dan grafik" width="716" height="390" loading="lazy">
+  <div class="project-body"><h3>Website Project Smart Clinic</h3><p>Proyek pengembangan website klinik digital yang bertujuan mempermudah akses informasi dan layanan kesehatan melalui platform berbasis web.</p><span class="project-tag">WEB DEVELOPMENT</span></div>
+</article>
+<article class="panel project reveal">
+  <img class="project-art project-art--design" src="./ux-mymgo.png" alt="Rancangan layar aplikasi MymGo, termasuk dasbor, katalog, isi ulang, dan checkout" width="1261" height="720" loading="lazy">
+  <div class="project-body"><h3>UI/UX Design MymGo</h3><p>Proyek perancangan antarmuka aplikasi yang berfokus pada kemudahan penggunaan, kenyamanan visual, dan pengalaman pengguna melalui desain serta prototype interaktif.</p><span class="project-tag">FIGMA / UI UX</span></div>
+</article>
+<article class="panel project reveal">
+  <!-- Foto ilustrasi oleh Sergei Starostin dari Pexels. https://www.pexels.com/photo/close-up-photo-of-ethernet-cables-on-network-switch-6466143/ -->
+  <img class="project-art" src="./ipv6-campus-network.jpg" alt="Ilustrasi kabel Ethernet yang terhubung ke perangkat jaringan" width="1200" height="742" loading="lazy">
+  <div class="project-body"><h3>IPv6 Campus Network Design</h3><p>Perancangan jaringan kampus menggunakan IPv6 dengan simulasi Cisco Packet Tracer.</p><span class="project-tag">STUDENT PROJECT</span></div>
+</article>
+</div></div></section>
+<section id="certificates" aria-labelledby="certificates-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 id="certificates-title">Certificate<span style="color:var(--accent)">.</span></h2>
+    </div>
+    <div class="certificates-grid">
+      <article class="panel certificate reveal">
+        <img src="./sertifikat/back-end-pemula-javascript.jpg" alt="" width="1080" height="764" loading="lazy">
+        <h3>Belajar Back-End Pemula dengan JavaScript</h3>
+        <p>Dicoding · <time datetime="2026-11-25">25 November 2026</time></p>
+        <a class="btn" href="./sertifikat/back-end-pemula-javascript.pdf" target="_blank" rel="noopener" aria-label="Lihat PDF sertifikat Belajar Back-End Pemula dengan JavaScript">Lihat PDF ↗</a>
+      </article>
+      <article class="panel certificate reveal">
+        <img src="./sertifikat/front-end-web-pemula.jpg" alt="" width="1080" height="764" loading="lazy">
+        <h3>Belajar Membuat Front-End Web untuk Pemula</h3>
+        <p>Dicoding · <time datetime="2026-09-16">16 September 2026</time></p>
+        <a class="btn" href="./sertifikat/front-end-web-pemula.pdf" target="_blank" rel="noopener" aria-label="Lihat PDF sertifikat Belajar Membuat Front-End Web untuk Pemula">Lihat PDF ↗</a>
+      </article>
+      <article class="panel certificate reveal">
+        <img src="./sertifikat/dasar-pemrograman-web.jpg" alt="" width="1080" height="764" loading="lazy">
+        <h3>Belajar Dasar Pemrograman Web</h3>
+        <p>Dicoding · <time datetime="2026-09-16">16 September 2026</time></p>
+        <a class="btn" href="./sertifikat/dasar-pemrograman-web.pdf" target="_blank" rel="noopener" aria-label="Lihat PDF sertifikat Belajar Dasar Pemrograman Web">Lihat PDF ↗</a>
+      </article>
+      <article class="panel certificate reveal">
+        <img src="./sertifikat/dasar-pemrograman-javascript.jpg" alt="" width="1080" height="764" loading="lazy">
+        <h3>Belajar Dasar Pemrograman JavaScript</h3>
+        <p>Dicoding · <time datetime="2026-09-11">11 September 2026</time></p>
+        <a class="btn" href="./sertifikat/dasar-pemrograman-javascript.pdf" target="_blank" rel="noopener" aria-label="Lihat PDF sertifikat Belajar Dasar Pemrograman JavaScript">Lihat PDF ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="contact"><div class="wrap"><div class="section-head reveal"><div class="eyebrow">04 / Let's connect</div><h2>Get In Touch<span style="color:var(--accent)">.</span></h2><p>Punya pertanyaan, ide kolaborasi, atau ingin terhubung? Silakan hubungi saya melalui kanal berikut.</p></div><div class="contact-grid reveal">
+<a class="contact-link" href="https://github.com/opall7" target="_blank" rel="noreferrer"><span class="contact-icon">⌘</span><span><small>GitHub</small><strong>opall7</strong></span></a>
+<a class="contact-link" href="https://instagram.com/nfalansr_" target="_blank" rel="noreferrer"><span class="contact-icon">◎</span><span><small>Instagram</small><strong>@nfalansr_</strong></span></a>
+<a class="contact-link" href="https://www.linkedin.com/in/naufal-al-ansor-undefined-761189456" target="_blank" rel="noreferrer"><span class="contact-icon">in</span><span><small>LinkedIn</small><strong>Naufal Al Ansor</strong></span></a>
+</div></div></section>
+</main><footer>© 2026 NAUFAL AL ANSOR · PALDESIGN</footer>
+<script>
+const pageRoot = document.documentElement;
+const themeToggle = document.getElementById('theme-toggle');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+function updateThemeColor() {
+  themeColor.content = getComputedStyle(pageRoot).getPropertyValue('--bg').trim();
+}
+
+updateThemeColor();
+themeToggle.addEventListener('click', () => {
+  const nextTheme = pageRoot.dataset.theme === 'light' ? 'dark' : 'light';
+  pageRoot.dataset.theme = nextTheme;
+  updateThemeColor();
+  try {
+    localStorage.setItem('opal-portfolio-theme', nextTheme);
+  } catch {
+    // Penggantian tema tetap berlaku selama halaman terbuka.
+  }
+});
+
+const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;stars=Array.from({length:Math.min(170,Math.floor(innerWidth/7))},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+.25,s:Math.random()*.35+.08,a:Math.random()*.7+.2}))}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(const p of stars){p.y-=p.s;if(p.y<0){p.y=canvas.height;p.x=Math.random()*canvas.width}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(201,222,165,${p.a})`;ctx.fill()}requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
+const words=['Mahasiswa','Tech Enthusiast','Future Developer','Creative Learner'];let wi=0,ci=0,del=false;const typed=document.getElementById('typed');function type(){let w=words[wi];typed.textContent=w.slice(0,ci);if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else if(!del){del=true;setTimeout(type,1000);return}else{del=false;wi=(wi+1)%words.length}setTimeout(type,del?55:95)}type();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>links.classList.toggle('open'));links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const sections=[...document.querySelectorAll('main section')];addEventListener('scroll',()=>{let current='home';sections.forEach(s=>{if(scrollY>=s.offsetTop-180)current=s.id});document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))});
+</script>
+</body></html>
